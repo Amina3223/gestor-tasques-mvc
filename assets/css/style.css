@@ -1,0 +1,143 @@
+/* =========================================================================
+ * Estils personalitzats per a l'aplicació Gestor de Tasques (MVC)
+ * Paleta personalitzada: pissarra fosc (#1e293b), indi (#4f46e5) i turquesa (#0d9488)
+ * ========================================================================= */
+
+:root {
+    --color-primari: #4f46e5;
+    --color-primari-fosc: #3730a3;
+    --color-secundari: #0d9488;
+    --color-fons: #f4f6fb;
+    --color-superficie: #ffffff;
+    --color-text: #1e293b;
+    --color-text-suau: #64748b;
+    --color-vora: #e2e8f0;
+}
+
+/* Estructura flex de pàgina completa per mantenir el footer fix a baix */
+html,
+body {
+    height: 100%;
+    margin: 0;
+    background-color: var(--color-fons);
+    color: var(--color-text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.app-wrapper {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-main {
+    flex: 1 0 auto;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* Animació suau d'entrada per a targetes i blocs principals */
+@keyframes aparicioSuau {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animacio-entrada {
+    animation: aparicioSuau 0.35s ease-out both;
+}
+
+/* Barra de navegació superior */
+.navbar-personalitzada {
+    background: linear-gradient(135deg, #1e293b 0%, #312e81 100%);
+    box-shadow: 0 4px 14px rgba(30, 41, 59, 0.14);
+}
+
+.navbar-personalitzada .navbar-brand,
+.navbar-personalitzada .nav-link {
+    color: rgba(255, 255, 255, 0.88);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.navbar-personalitzada .nav-link:hover,
+.navbar-personalitzada .nav-link.active {
+    color: #5eead4;
+}
+
+/* Targetes i panells */
+.targeta-app {
+    background-color: var(--color-superficie);
+    border: 1px solid var(--color-vora);
+    border-radius: 0.85rem;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.targeta-funcionalitat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(79, 70, 229, 0.12);
+}
+
+/* Botons amb la paleta personalitzada */
+.btn-indi {
+    background-color: var(--color-primari);
+    border-color: var(--color-primari);
+    color: #ffffff;
+}
+
+.btn-indi:hover,
+.btn-indi:focus {
+    background-color: var(--color-primari-fosc);
+    border-color: var(--color-primari-fosc);
+    color: #ffffff;
+}
+
+.btn-turquesa {
+    background-color: var(--color-secundari);
+    border-color: var(--color-secundari);
+    color: #ffffff;
+}
+
+.btn-turquesa:hover,
+.btn-turquesa:focus {
+    background-color: #0f766e;
+    border-color: #0f766e;
+    color: #ffffff;
+}
+
+/* Taula de tasques */
+.taula-tasques thead th {
+    background-color: #f8fafc;
+    color: #334155;
+    font-weight: 600;
+    border-bottom-width: 2px;
+}
+
+.taula-tasques tbody tr {
+    transition: background-color 0.18s ease;
+}
+
+.taula-tasques tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* Estat buit quan no hi ha cap tasca */
+.estat-buit {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: var(--color-text-suau);
+}
+
+/* Footer fix a la part inferior */
+.footer-app {
+    flex-shrink: 0;
+    background-color: #0f172a;
+    color: #cbd5e1;
+    padding: 1.15rem 0;
+    font-size: 0.9rem;
+}

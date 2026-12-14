@@ -1,0 +1,14 @@
+# Activa el motor de reescriptura d'URLs d'Apache
+RewriteEngine On
+
+# Calcula dinàmicament la ruta base on es troba index.php perquè funcioni a qualsevol carpeta
+RewriteCond %{REQUEST_URI}::$1 ^(/.+)/(.*)::\2$
+RewriteRule ^(.*) - [E=BASE:%1]
+
+# Permet accedir directament a fitxers o directoris reals (com CSS, JS, imatges)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Redirigeix totes les altres peticions cap al front controller index.php
+RewriteRule ^ index.php [L]
